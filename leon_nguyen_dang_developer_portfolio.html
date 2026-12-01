@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leon Nguyen-Dang — Computing & Mathematics | AI & ML Builder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Subtle Top Radial Glow -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[500px] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cyan-950/35 via-zinc-950/0 to-transparent"></div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#top" class="flex items-center gap-2 font-mono text-sm font-semibold tracking-tight text-zinc-100 hover:text-cyan-400 transition-colors">
+        <span class="inline-block h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]"></span>
+        leon.nguyen-dang
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400">
+        <a href="#projects" class="hover:text-zinc-100 transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-zinc-100 transition-colors">Skills</a>
+        <a href="#experience" class="hover:text-zinc-100 transition-colors">Experience</a>
+        <a href="#contact" class="hover:text-zinc-100 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Resume & Mobile Menu Actions -->
+      <div class="flex items-center gap-2.5">
+        <!-- TODO: Replace href="./Leon_Nguyen_Dang_Resume.pdf" with your hosted resume PDF link -->
+        <a href="./Leon_Nguyen_Dang_Resume.pdf" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3.5 py-2 text-xs sm:text-sm font-semibold text-cyan-300 hover:bg-cyan-500/20 hover:border-cyan-400 transition-all">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Resume</span>
+        </a>
+
+        <button id="mobile-menu-btn" aria-label="Toggle Menu"
+                class="md:hidden rounded-lg border border-zinc-800 bg-zinc-900 p-2 text-zinc-300 hover:bg-zinc-800">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden border-t border-zinc-800 bg-zinc-950 px-4 py-3 md:hidden">
+      <div class="flex flex-col space-y-2 text-sm font-medium text-zinc-300">
+        <a href="#projects" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-zinc-900">Projects</a>
+        <a href="#skills" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-zinc-900">Skills</a>
+        <a href="#experience" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-zinc-900">Experience</a>
+        <a href="#contact" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-zinc-900">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-5xl px-4 sm:px-6">
+
+    <!-- Hero Section -->
+    <section class="py-16 sm:py-24">
+      <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-medium text-emerald-300 mb-6">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+        <span>Open to Toronto 2027 Hackathons &amp; Builder Teams</span>
+      </div>
+
+      <h1 class="text-4xl font-extrabold tracking-tight text-zinc-50 sm:text-6xl">
+        Leon Nguyen-Dang
+      </h1>
+
+      <p class="mt-4 max-w-3xl text-lg leading-relaxed text-zinc-300 sm:text-xl">
+        1st-Year Computing &amp; Mathematics Student at <span class="font-semibold text-zinc-100">Queen's University (Honours)</span> &mdash; Building fault-tolerant LLM pipelines, structured AI engines, and predictive ML models.
+      </p>
+
+      <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-zinc-400">
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="h-4 w-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Kingston / Richmond Hill, ON
+        </span>
+        <span class="text-zinc-700">•</span>
+        <span class="font-mono text-xs text-zinc-400">Class of 2030</span>
+      </div>
+
+      <!-- Quick Action CTAs -->
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="#projects"
+           class="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-zinc-950 shadow-lg shadow-cyan-500/20 hover:bg-cyan-400 transition-all">
+          <span>View Projects</span>
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+
+        <!-- TODO: Paste your GitHub profile URL below -->
+        <a href="https://github.com/YOUR-GITHUB-USERNAME" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/90 px-4 py-3 text-sm font-medium text-zinc-200 hover:border-zinc-700 hover:bg-zinc-800 transition-all">
+          <svg class="h-4 w-4 text-zinc-300" fill="currentColor" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <!-- TODO: Paste your LinkedIn profile URL below -->
+        <a href="https://linkedin.com/in/YOUR-LINKEDIN-HANDLE" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/90 px-4 py-3 text-sm font-medium text-zinc-200 hover:border-zinc-700 hover:bg-zinc-800 transition-all">
+          <svg class="h-4 w-4 text-cyan-400" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <a href="mailto:Fenleone@gmail.com"
+           class="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/90 px-4 py-3 text-sm font-medium text-zinc-200 hover:border-zinc-700 hover:bg-zinc-800 transition-all">
+          <svg class="h-4 w-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span>Fenleone@gmail.com</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="border-t border-zinc-800/80 py-16">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-400">01 // Featured Builds</p>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">Technical Projects</h2>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="inline-flex rounded-xl border border-zinc-800 bg-zinc-900/80 p-1" role="tablist">
+          <button data-filter="all"
+                  class="filter-btn rounded-lg bg-zinc-800 px-3.5 py-1.5 text-xs font-semibold text-zinc-100 transition-all">
+            All
+          </button>
+          <button data-filter="llm"
+                  class="filter-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold text-zinc-400 hover:text-zinc-200 transition-all">
+            AI &amp; LLMs
+          </button>
+          <button data-filter="ml"
+                  class="filter-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold text-zinc-400 hover:text-zinc-200 transition-all">
+            Machine Learning
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6">
+
+        <!-- Project 1: Interactive LLM Game Engine -->
+        <article data-category="llm" class="project-card group rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 sm:p-8 hover:border-cyan-500/40 transition-all">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="rounded-md bg-cyan-500/10 border border-cyan-500/30 px-2.5 py-0.5 font-mono text-xs font-medium text-cyan-300">
+                  AI &amp; Backend Engine
+                </span>
+                <span class="font-mono text-xs text-zinc-500">Fault-Tolerant State Machine</span>
+              </div>
+              <h3 class="mt-2.5 text-xl font-bold text-zinc-50 sm:text-2xl">
+                Interactive LLM Game Engine (Omniscient Reader's Viewpoint)
+              </h3>
+            </div>
+
+            <!-- TODO: Replace href with your GitHub repository URL -->
+            <a href="https://github.com/YOUR-GITHUB-USERNAME/orv-llm-engine" target="_blank" rel="noopener noreferrer"
+               class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800/80 px-3.5 py-2 text-xs font-semibold text-zinc-200 hover:border-cyan-400 hover:text-cyan-300 transition-colors">
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>Source Code</span>
+            </a>
+          </div>
+
+          <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-zinc-300">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400"></span>
+              <span>Architected an infinite text-based RPG engine powered by Google's Gemini LLM API, translating dynamic open-ended player actions into real-time interactive narrative turns.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400"></span>
+              <span>Enforced strict JSON schema validation via <strong class="font-semibold text-zinc-100">Pydantic models</strong> to deterministically track HP deltas, inventory mutations, scenario locations, and game-over states without hallucinated state drift.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400"></span>
+              <span>Engineered custom exponential backoff retry logic to gracefully recover from <strong class="font-semibold text-zinc-100">HTTP 503</strong> server demand spikes, guaranteeing uninterrupted gameplay.</span>
+            </li>
+          </ul>
+
+          <!-- Tech Stack Badges -->
+          <div class="mt-5 flex flex-wrap items-center gap-2">
+            <span class="rounded-md bg-zinc-800 px-2.5 py-1 font-mono text-xs text-zinc-300">Python</span>
+            <span class="rounded-md bg-zinc-800 px-2.5 py-1 font-mono text-xs text-zinc-300">Google Gemini SDK</span>
+            <span class="rounded-md bg-zinc-800 px-2.5 py-1 font-mono text-xs text-zinc-300">Pydantic</span>
+            <span class="rounded-md bg-zinc-800 px-2.5 py-1 font-mono text-xs text-zinc-300">Structured JSON</span>
+            <span class="rounded-md bg-zinc-800 px-2.5 py-1 font-mono text-xs text-zinc-300">Exponential Backoff</span>
+          </div>
+
+          <!-- Interactive Live Schema & Turn Preview Box -->
+          <div class="mt-6 border-t border-zinc-800 pt-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button id="toggle-demo-btn" type="button"
+                      class="inline-flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-all">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span id="toggle-demo-label">Open Live Schema &amp; Turn Preview</span>
+              </button>
+              <span class="font-mono text-xs text-zinc-500">Interactive Pydantic State Inspector</span>
+            </div>
+
+            <div id="demo-drawer" class="mt-4 hidden rounded-xl border border-zinc-800 bg-zinc-950 p-4 sm:p-5">
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-zinc-800 pb-3">
+                <div>
+                  <span class="font-mono text-xs font-semibold text-cyan-400">SIMULATED TURN RUNNER</span>
+                  <p class="text-xs text-zinc-400">Select a player action to inspect the validated Pydantic JSON state payload:</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" data-turn="0" class="turn-btn rounded-lg border border-cyan-500/50 bg-cyan-500/15 px-3 py-1.5 font-mono text-xs text-cyan-200">
+                    Turn 1: Activate [Bookmark]
+                  </button>
+                  <button type="button" data-turn="1" class="turn-btn rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 font-mono text-xs text-zinc-400 hover:text-zinc-200">
+                    Turn 2: Defend Bridge
+                  </button>
+                  <button type="button" data-turn="2" class="turn-btn rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 font-mono text-xs text-zinc-400 hover:text-zinc-200">
+                    Turn 3: HTTP 503 Recovery
+                  </button>
+                </div>
+              </div>
+
+              <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+                <!-- Narrative Output Panel -->
+                <div class="rounded-lg border border-zinc-800/90 bg-zinc-900/60 p-4">
+                  <div class="flex items-center justify-between text-xs font-mono text-zinc-400 mb-2">
+                    <span>NARRATIVE_ENGINE_OUTPUT</span>
+                    <span id="demo-status-badge" class="rounded bg-emerald-500/15 px-2 py-0.5 text-emerald-300">200 OK • 412ms</span>
+                  </div>
+                  <p id="demo-player-input" class="font-mono text-xs text-cyan-300 mb-2">&gt; Player: "Activate [Bookmark] skill and scan the subway car."</p>
+                  <p id="demo-narrative" class="text-sm leading-relaxed text-zinc-300">
+                    Blue system windows flicker across the darkened carriage of Line 3. Your Stigma resonates, isolating the nearest threat vector before the First Scenario timer hits zero.
+                  </p>
+                </div>
+
+                <!-- Pydantic JSON Payload Panel -->
+                <div class="rounded-lg border border-zinc-800/90 bg-zinc-900/60 p-4 overflow-x-auto">
+                  <div class="flex items-center justify-between text-xs font-mono text-zinc-400 mb-2">
+                    <span>GameState(BaseModel) — Validated JSON</span>
+                    <span class="text-emerald-400">✓ Schema Valid</span>
+                  </div>
+                  <pre id="demo-json" class="font-mono text-xs leading-relaxed text-emerald-300">{
+  "turn_number": 1,
+  "location": "Subway Line 3 — Carriage 3807",
+  "hp": 95,
+  "hp_delta": -5,
+  "inventory": ["Unbroken Faith", "Coins (300)", "Grasshopper Cage"],
+  "active_skill": "Bookmark (Lv. 1)",
+  "game_over": false
+}</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Kaggle Predictive Modeling Suite -->
+        <article data-category="ml" class="project-card group rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 sm:p-8 hover:border-emerald-500/40 transition-all">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="rounded-md bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 font-mono text-xs font-medium text-emerald-300">
+                  Supervised Machine Learning
+                </span>
+                <span class="font-mono text-xs text-zinc-500">Tabular Feature Engineering</span>
+              </div>
+              <h3 class="mt-2.5 text-xl font-bold text-zinc-50 sm:text-2xl">
+                Kaggle Predictive Modeling Suite
+              </h3>
+            </div>
+
+            <!-- TODO: Replace href with your Kaggle or GitHub ML repo URL -->
+            <a href="https://github.com/YOUR-GITHUB-USERNAME/kaggle-ml-pipelines" target="_blank" rel="noopener noreferrer"
+               class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800/80 px-3.5 py-2 text-xs font-semibold text-zinc-200 hover:border-emerald-400 hover:text-emerald-300 transition-colors">
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>Notebooks &amp; Code</span>
+            </a>
+          </div>
+
+          <div class="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+            <div class="rounded-xl border border-zinc-800/90 bg-zinc-950/70 p-4">
+              <div class="font-mono text-xs font-semibold text-emerald-400">01. House Prices</div>
+              <div class="mt-1 text-xs font-medium text-zinc-200">Advanced Regression</div>
+              <p class="mt-2 text-xs leading-relaxed text-zinc-400">
+                Engineered domain features, imputed skewed missing tabular values, and trained regularized regression models to forecast residential property valuations.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-zinc-800/90 bg-zinc-950/70 p-4">
+              <div class="font-mono text-xs font-semibold text-emerald-400">02. Titanic Survival</div>
+              <div class="mt-1 text-xs font-medium text-zinc-200">Binary Classification</div>
+              <p class="mt-2 text-xs leading-relaxed text-zinc-400">
+                Built end-to-end classification pipelines combining demographic, ticket class, and engineered family-size features to predict passenger survival outcomes.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-zinc-800/90 bg-zinc-950/70 p-4">
+              <div class="font-mono text-xs font-semibold text-emerald-400">03. Spaceship Titanic</div>
+              <div class="mt-1 text-xs font-medium text-zinc-200">Multi-Dimensional Tabular</div>
+              <p class="mt-2 text-xs leading-relaxed text-zinc-400">
+                Preprocessed high-dimensional passenger telemetry with mixed categorical encodings and missingness flags to classify anomaly transport status.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center gap-2">
+            <span class="rounded-md bg-zinc-800 px-2.5 py-1 font-mono text-xs text-zinc-300">Python</span>
+            <span class="rounded-md bg-zinc-800 px-2.5 py-1 font-mono text-xs text-zinc-300">Scikit-Learn</span>
+            <span class="rounded-md bg-zinc-800 px-2.5 py-1 font-mono text-xs text-zinc-300">Pandas</span>
+            <span class="rounded-md bg-zinc-800 px-2.5 py-1 font-mono text-xs text-zinc-300">NumPy</span>
+            <span class="rounded-md bg-zinc-800 px-2.5 py-1 font-mono text-xs text-zinc-300">Feature Engineering</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Technical Skills Grid -->
+    <section id="skills" class="border-t border-zinc-800/80 py-16">
+      <p class="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-400">02 // Stack &amp; Tooling</p>
+      <h2 class="mt-1 text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">Technical Skills</h2>
+
+      <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+        <!-- Languages -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6">
+          <div class="flex items-center gap-2.5 text-cyan-400">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+            <h3 class="text-base font-bold text-zinc-100">Languages</h3>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-zinc-700/80 bg-zinc-800/80 px-3 py-1.5 font-mono text-xs font-medium text-zinc-200">Python</span>
+            <span class="rounded-lg border border-zinc-700/80 bg-zinc-800/80 px-3 py-1.5 font-mono text-xs font-medium text-zinc-200">SQL</span>
+          </div>
+        </div>
+
+        <!-- AI & Machine Learning -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6">
+          <div class="flex items-center gap-2.5 text-emerald-400">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <h3 class="text-base font-bold text-zinc-100">AI &amp; Machine Learning</h3>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-zinc-700/80 bg-zinc-800/80 px-3 py-1.5 font-mono text-xs font-medium text-zinc-200">LLM Integration</span>
+            <span class="rounded-lg border border-zinc-700/80 bg-zinc-800/80 px-3 py-1.5 font-mono text-xs font-medium text-zinc-200">Structured JSON Outputs</span>
+            <span class="rounded-lg border border-zinc-700/80 bg-zinc-800/80 px-3 py-1.5 font-mono text-xs font-medium text-zinc-200">Prompt Engineering</span>
+            <span class="rounded-lg border border-zinc-700/80 bg-zinc-800/80 px-3 py-1.5 font-mono text-xs font-medium text-zinc-200">Supervised Learning</span>
+            <span class="rounded-lg border border-zinc-700/80 bg-zinc-800/80 px-3 py-1.5 font-mono text-xs font-medium text-zinc-200">Predictive Modeling</span>
+          </div>
+        </div>
+
+        <!-- Developer Tools & Libraries -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6">
+          <div class="flex items-center gap-2.5 text-cyan-400">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+            <h3 class="text-base font-bold text-zinc-100">Developer Tools &amp; Libraries</h3>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-zinc-700/80 bg-zinc-800/80 px-3 py-1.5 font-mono text-xs font-medium text-zinc-200">Pydantic</span>
+            <span class="rounded-lg border border-zinc-700/80 bg-zinc-800/80 px-3 py-1.5 font-mono text-xs font-medium text-zinc-200">Google Gemini SDK</span>
+            <span class="rounded-lg border border-zinc-700/80 bg-zinc-800/80 px-3 py-1.5 font-mono text-xs font-medium text-zinc-200">Pandas</span>
+            <span class="rounded-lg border border-zinc-700/80 bg-zinc-800/80 px-3 py-1.5 font-mono text-xs font-medium text-zinc-200">NumPy</span>
+            <span class="rounded-lg border border-zinc-700/80 bg-zinc-800/80 px-3 py-1.5 font-mono text-xs font-medium text-zinc-200">Scikit-Learn</span>
+            <span class="rounded-lg border border-zinc-700/80 bg-zinc-800/80 px-3 py-1.5 font-mono text-xs font-medium text-zinc-200">Git</span>
+            <span class="rounded-lg border border-zinc-700/80 bg-zinc-800/80 px-3 py-1.5 font-mono text-xs font-medium text-zinc-200">Kaggle</span>
+            <span class="rounded-lg border border-zinc-700/80 bg-zinc-800/80 px-3 py-1.5 font-mono text-xs font-medium text-zinc-200">python-dotenv</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Experience Timeline -->
+    <section id="experience" class="border-t border-zinc-800/80 py-16">
+      <p class="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-400">03 // Background</p>
+      <h2 class="mt-1 text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">Education &amp; Experience</h2>
+
+      <div class="mt-8 relative border-l border-zinc-800 ml-3 space-y-8">
+
+        <!-- Item 1: Queen's University -->
+        <div class="relative pl-7">
+          <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-cyan-400 bg-zinc-950"></span>
+          <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+            <h3 class="text-lg font-bold text-zinc-100">Queen's University</h3>
+            <span class="font-mono text-xs font-medium text-cyan-400">Expected June 2030</span>
+          </div>
+          <div class="text-sm font-medium text-zinc-300">
+            Bachelor of Computing (Honours) &mdash; Mathematics &amp; Computing
+          </div>
+          <p class="mt-2 text-sm text-zinc-400">
+            Kingston, ON &bull; Focusing on algorithms, discrete mathematics, linear algebra, and software systems engineering.
+          </p>
+        </div>
+
+        <!-- Item 2: Private Math & Academic Tutor -->
+        <div class="relative pl-7">
+          <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-emerald-400 bg-zinc-950"></span>
+          <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+            <h3 class="text-lg font-bold text-zinc-100">Private Math &amp; Academic Tutor</h3>
+            <span class="font-mono text-xs font-medium text-emerald-400">Sept 2024 &ndash; Present</span>
+          </div>
+          <div class="text-sm font-medium text-zinc-300">
+            Independent Academic Mentorship &bull; Richmond Hill, ON
+          </div>
+          <ul class="mt-2.5 space-y-1.5 text-sm text-zinc-400">
+            <li>&bull; Designed structured weekly problem-solving modules covering calculus, algebra, and formal logical reasoning.</li>
+            <li>&bull; Deconstructed multi-step mathematical proofs and algorithmic principles into clear, step-by-step explanations.</li>
+          </ul>
+        </div>
+
+        <!-- Item 3: Program Assistant -->
+        <div class="relative pl-7">
+          <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-zinc-600 bg-zinc-950"></span>
+          <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+            <h3 class="text-lg font-bold text-zinc-100">Program Assistant</h3>
+            <span class="font-mono text-xs font-medium text-zinc-400">Oct 2023 &ndash; Dec 2023</span>
+          </div>
+          <div class="text-sm font-medium text-zinc-300">
+            Bayview Hill Community Centre &bull; Richmond Hill, ON
+          </div>
+          <ul class="mt-2.5 space-y-1.5 text-sm text-zinc-400">
+            <li>&bull; Coordinated participant registration, scheduling, and check-in logistics under tight timelines during high-volume events.</li>
+            <li>&bull; Maintained clear technical and administrative communication across instructors, families, and centre leadership.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="border-t border-zinc-800/80 py-14">
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 sm:p-8">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">04 // Connect</p>
+            <h2 class="mt-1 text-2xl font-bold text-zinc-50">Let's build at Toronto 2027 Hackathons</h2>
+            <p class="mt-1.5 text-sm text-zinc-400">
+              Looking for a backend / AI teammate or reviewing my application? Reach out directly below.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="copy-email-btn" type="button"
+                    class="inline-flex items-center gap-2 rounded-xl bg-zinc-100 px-4 py-3 text-sm font-semibold text-zinc-950 hover:bg-white transition-all">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copy-email-text">Copy Email (Fenleone@gmail.com)</span>
+            </button>
+
+            <a href="tel:4379338088"
+               class="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-800/80 px-4 py-3 font-mono text-xs font-semibold text-zinc-200 hover:border-zinc-600 transition-all">
+              <span>(437) 933-8088</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col items-center justify-between gap-2 text-xs text-zinc-500 sm:flex-row">
+        <span>&copy; 2026 Leon Nguyen-Dang. Built with HTML &amp; Tailwind CSS.</span>
+        <span class="font-mono">Kingston / Richmond Hill, ON</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Project Category Filter Tabs
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter');
+
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-zinc-800', 'text-zinc-100');
+          b.classList.add('text-zinc-400');
+        });
+        btn.classList.add('bg-zinc-800', 'text-zinc-100');
+        btn.classList.remove('text-zinc-400');
+
+        projectCards.forEach(card => {
+          const cat = card.getAttribute('data-category');
+          if (selected === 'all' || cat === selected) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Interactive Schema & Turn Preview Drawer
+    const toggleDemoBtn = document.getElementById('toggle-demo-btn');
+    const toggleDemoLabel = document.getElementById('toggle-demo-label');
+    const demoDrawer = document.getElementById('demo-drawer');
+
+    toggleDemoBtn.addEventListener('click', () => {
+      const isHidden = demoDrawer.classList.contains('hidden');
+      demoDrawer.classList.toggle('hidden');
+      toggleDemoLabel.textContent = isHidden
+        ? 'Hide Live Schema & Turn Preview'
+        : 'Open Live Schema & Turn Preview';
+    });
+
+    const turnSamples = [
+      {
+        badge: '200 OK • 412ms',
+        badgeClass: 'rounded bg-emerald-500/15 px-2 py-0.5 text-emerald-300',
+        input: '> Player: "Activate [Bookmark] skill and scan the subway car."',
+        narrative: 'Blue system windows flicker across the darkened carriage of Line 3. Your Stigma resonates, isolating the nearest threat vector before the First Scenario timer hits zero.',
+        json: {
+          turn_number: 1,
+          location: 'Subway Line 3 — Carriage 3807',
+          hp: 95,
+          hp_delta: -5,
+          inventory: ['Unbroken Faith', 'Coins (300)', 'Grasshopper Cage'],
+          active_skill: 'Bookmark (Lv. 1)',
+          game_over: false
+        }
+      },
+      {
+        badge: '200 OK • 389ms',
+        badgeClass: 'rounded bg-emerald-500/15 px-2 py-0.5 text-emerald-300',
+        input: '> Player: "Cross Dongho Bridge and spend 200 Coins on Physique."',
+        narrative: 'Coins dissolve into golden ether as your muscular density surges. Below the fractured concrete of Dongho Bridge, an Ichthyosaur breaches the Han River surface.',
+        json: {
+          turn_number: 2,
+          location: 'Dongho Bridge — Central Span',
+          hp: 100,
+          hp_delta: 5,
+          inventory: ['Unbroken Faith', 'Coins (100)', 'Grasshopper Cage'],
+          active_skill: 'Blade of Faith',
+          game_over: false
+        }
+      },
+      {
+        badge: '503 -> RETRY_OK (1.6s)',
+        badgeClass: 'rounded bg-amber-500/15 px-2 py-0.5 text-amber-300',
+        input: '> [System Fault Handler]: HTTP 503 Overload -> Exponential Backoff (Attempt 2/4)',
+        narrative: 'Transient Gemini API 503 demand spike intercepted. Backoff timer succeeded on retry #2 without dropping conversation history or corrupting Pydantic state.',
+        json: {
+          turn_number: 3,
+          location: 'Chungmuro Station — Platform B2',
+          hp: 88,
+          hp_delta: -12,
+          inventory: ['Unbroken Faith', 'Coins (450)', 'Purest Sword Force'],
+          retry_telemetry: { status: 'RECOVERED', attempts: 2, backoff_sec: 1.6 },
+          game_over: false
+        }
+      }
+    ];
+
+    const turnButtons = document.querySelectorAll('.turn-btn');
+    const demoBadge = document.getElementById('demo-status-badge');
+    const demoInput = document.getElementById('demo-player-input');
+    const demoNarrative = document.getElementById('demo-narrative');
+    const demoJson = document.getElementById('demo-json');
+
+    turnButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-turn'));
+        const sample = turnSamples[idx];
+
+        turnButtons.forEach(b => {
+          b.className = 'turn-btn rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 font-mono text-xs text-zinc-400 hover:text-zinc-200';
+        });
+        btn.className = 'turn-btn rounded-lg border border-cyan-500/50 bg-cyan-500/15 px-3 py-1.5 font-mono text-xs text-cyan-200';
+
+        demoBadge.textContent = sample.badge;
+        demoBadge.className = sample.badgeClass;
+        demoInput.textContent = sample.input;
+        demoNarrative.textContent = sample.narrative;
+        demoJson.textContent = JSON.stringify(sample.json, null, 2);
+      });
+    });
+
+    // One-Click Copy Email (using execCommand fallback for iframe compatibility)
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const copyEmailText = document.getElementById('copy-email-text');
+
+    copyEmailBtn.addEventListener('click', () => {
+      const email = 'Fenleone@gmail.com';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = email;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        copyEmailText.textContent = 'Copied Fenleone@gmail.com!';
+        copyEmailBtn.classList.remove('bg-zinc-100', 'text-zinc-950');
+        copyEmailBtn.classList.add('bg-emerald-400', 'text-zinc-950');
+      } catch (err) {
+        copyEmailText.textContent = email;
+      }
+      document.body.removeChild(tempInput);
+
+      setTimeout(() => {
+        copyEmailText.textContent = 'Copy Email (Fenleone@gmail.com)';
+        copyEmailBtn.classList.add('bg-zinc-100', 'text-zinc-950');
+        copyEmailBtn.classList.remove('bg-emerald-400');
+      }, 2500);
+    });
+  </script>
+</body>
+</html>
